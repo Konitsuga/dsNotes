@@ -371,6 +371,7 @@ Package priorities
 ------------------------------
 - find [pathnames] [conditions]
 - find directory1 -name pattern [Match filenames against pattern in directory1]
+- find . -name "*.jpg" -exec ls -sh {} \; [find files that satisfy the name "*.jpg" then execute the command "ls -sh {};" to them. "ls -sh {} \;" lists files where s represents disk size alloted to the file in human(h) readable, {} replaces the path, and \; is the finish cue for the -exec command instead of for the find command]
 - find -type c [Match files by type code (e.g., c for character file, d for directory, l for symbolic link).]
 - find -atime +n [Files accessed +n (more than n) or -n (less than n) days ago.]
 - find -ctime +n [Files changed +n (more than n) or -n (less than n) days ago.]
@@ -472,8 +473,136 @@ delete this if not in brain before week6
 
 - export var1 [exports var1 variable from parent to child shell]
 - var1=`date` [command1 inside ` . Here, the value of var1 will always be same as it was at the time of assinging]
+- var1=$(date) [same as above ]
 - date +"%d %B %Y" [prints current date as, 27 November 2026]
 - date +"%d %B %m" [prints current date as, 27 November 11]
 
+---------------------
+### Compression
+1. These methods does not work greatly on smaller file sizes (in Bytes)
+2. bzip2 > gzip > compress [time taken to compress]
+3. compress > gzip > bzip2 [size of compressed file]
+- tar -cvf folder2.tar folder2/ [bundles the files or folders in .tar format]
+- tar -xvf folder2.tar [untars]
+- ls -lh [see the size of the file in human]
+- bzip2 folder2.tar [method1]
+- bzip2 -d folder2.tar.bz2 [unzip]
+- gzip folder2.tar [method2] 
+- gunzip folder2.tar.gz [unzip]
+- compress folder2.tar [method3]
+- uncompress folder2.tar.Z
 
+### make
+1. Write the content inside the codeblock in the make.file
+```
+BACKUPDIR=/home/gphani/backup                   # Sets the destination directory path where the backup will be stored
+DATESTAMP:=$(shell date +"%Y-%m-%d_%H.%M")      # Captures the current date and time (YYYY-MM-DD_HH.MM) into a variable
+TARBALL=backup_$(DATESTAMP).tar                 # Defines the archive filename using the generated timestamp
+backup: file1 file2                             # Defines the 'backup' target and lists 'file1' and 'file2' as prerequisites
+	@echo "Backing up file1 file2 to $(DATESTAMP)" # Prints a status message to the terminal without echoing the command itself (@)
+	tar -cvf $(TARBALL) file1 file2    # Creates (-c) a verbose (-v) tar archive file (-f) containing file1 and file2
+	@ls -l $(TARBALL)                               # Displays detailed file info (size, permissions, timestamp) of the created archive silently
+	mv $(TARBALL) $(BACKUPDIR)                      # Moves the newly created tar archive into the target backup directory
+```
+2. mkdir backup
+3. touch file1
+4. touch file2
+5. cp oldfile1 file1
+6. cp oldfile2 file2
+7. make -f make.file backup
+8. ls -l backup     # shows the backuped file in the directory backup
+9. date >> file1    # modifying just so that file1 can be backuped again
+10. make -f make.file backup    # backsup second time
 
+--------
+- printf "my home is %s" $HOME [without new line at the end]
+- echo -n "my home is $HOME" [without new line at the end]
+- printf "my home is %s\n" $HOME [with new line at the end]
+- echo "my home is $HOME" [with new line at the end]
+- read var [input from terminal is stored as var]
+
+- $0 [name of the shell program]
+- $# [number of arguments passed]
+- $1 or ${1} [first argument. braces are preffered.]
+- ${11} [eleventh argument]
+- $* or $@ [all arguments at once]
+- "$*" [all arguments as a single string]
+- "$@" [all arguments as separate strings]
+
+-------for, case, if-else, while, until, function------
+```
+for var in list     # for (a in array) { }     # for (i = 1; i < n; i++) { }
+do
+    commands
+done
+```
+```
+case var in
+pattern1)
+    commands
+    ;;
+pattern2)
+    commands
+    ;;
+esac
+```
+```
+if condition
+then 
+    commands
+fi
+```
+OR
+```
+if condition; then
+    commands
+fi
+```
+```
+while condition
+do
+    commands
+done
+```
+```
+until condition     # commands are executed only if condition returns false
+do
+    commands
+done
+```
+```
+myfunc() 
+{
+    commands
+}
+myfunc      # calling myfunc fnxn
+```
+---------
+test exprn     e.g. test -e file
+[ exprn ]      e.g. [ -e file ]
+[[ exprn ]]    e.g. [[ $ver == 5.* ]]
+(( exprn ))    e.g. (( $v ** 2 > 10 ))
+command        e.g. wc -l file
+pipeline       e.g. who | grep "joy" > /dev/null
+! negation     e.g. ! [ $a = $b ] # space after !
+---------
+Used in conditional statements:
+- test -e file1 [True if file1 exists]
+- test -f file1 [True if file1 exists and file1 is a file]
+| Flag | Description |
+| --- | --- |
+| `-e` | file exists |
+| `-f` | file is a file |
+| `-d` | file is a directory |
+| `-r` | file is readable |
+| `-s` | file is not empty |
+| `-w` | file is writable |
+| `-x` | file is executable |
+| `-O` | file is owned by current user |
+| `-G` | file default group matches current user's |
+
+- `[ ]`     {`[ -e file1 ]`identical to the command `test -e file1`}
+- `[[ ]]`   {for advanced strings, patterns, and files. e.g. `[[]]`}
+- `(( ))`   {for arithmetic and numeric comparisons. e.g `(())`}
+----------------------------
+#! [ shebang to determine which interpreter runs the file. e.g `#!/usr/bin/env python3` or `#!/bin/bash` ]
