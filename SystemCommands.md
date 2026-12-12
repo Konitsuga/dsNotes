@@ -606,3 +606,4 @@ Used in conditional statements:
 - `(( ))`   {for arithmetic and numeric comparisons. e.g `(())`}
 ----------------------------
 #! [ shebang to determine which interpreter runs the file. e.g `#!/usr/bin/env python3` or `#!/bin/bash` ]
+CHECK THIS COMMAND: `less .bashrc`
