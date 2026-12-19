@@ -182,20 +182,75 @@
 # crontab -e # (This requires permission). Write the command in terminal, then 
 # # 32 * * * * cd mysysco/sysco/folder1 && ./archive.sh in the page that opens
 # # (min, hour, date, day, month) . 
-echo "--------------------" >> mylog.txt
-echo Logging started >> mylog.txt
-date >> mylog.txt
-echo Logging finished >> mylog.txt
-echo ------------------------ >> mylog.txt
+# echo "--------------------" >> mylog.txt
+# echo Logging started >> mylog.txt
+# date >> mylog.txt
+# echo Logging finished >> mylog.txt
+# echo ------------------------ >> mylog.txt
 #################################
-# # SED - stream editor
-sed -e "" temp.txt # "" is for command. Blank means temp.txt is printed as is.
-sed -n -e "" temp.txt # suppress the automatic printing of temp.txt
-sed -n -e "5p" temp.txt # print nothing except 5th line
-sed -n -e '5!p' temp.txt # print everything except 5th line. USE ONLY SINGLE QUOTES to pass the command directly to sed instead of being treated as escape character by the shell. ! is escape character?
-sed -n -e '$p' temp.txt # print the last line only
-sed -n -e '$!p' temp.txt # print everything except the last line
-sed -n -e '=; 5,8p' temp.txt # print line numbers and print lines 5-8
+# # # sed - stream editor
+# sed -e "" temp.txt # "" is for command. Blank means temp.txt is printed as is.
+# sed -n -e "" temp.txt # suppress the automatic printing of temp.txt
+# sed -n -e "5p" temp.txt # print nothing except 5th line
+# sed -n -e '5!p' temp.txt # print everything except 5th line. USE ONLY SINGLE QUOTES to pass the command directly to sed instead of being treated as escape character by the shell. ! is escape character?
+# sed -n -e '$p' temp.txt # print the last line only
+# sed -n -e '$!p' temp.txt # print everything except the last line
+# sed -n -e '=; 5,8p' temp.txt # print line numbers and print lines 5-8
+# sed -n -e '5,8{=;p}' temp.txt # print only lines and line numbers from 5-8
+# sed -n -e '2~3p' temp.txt # print every third line from 2
+# sed -n -e '2~3!p' temp.txt # print everything except above
+# sed -n -e '/in place/p' temp.txt # print lines that contain "in place"
+# sed -n -e '/in place/!p' temp.txt # print lines that don't contain "in place"
+# sed -n -e '/adobe/,+2p' temp.txt # print the next 2 lines from first "adobe"
+# sed -e '/microsoft/d' temp.txt # delete lines that contain "microsoft", only for terminal, not in acutal file.
+# sed -e '1,5d' temp.txt # delete lines from 1-5, not in actal file
+# sed -e '$d' temp.txt # delete last line, but not in actual file
+# sed -e '3,$d' temp.txt # delete from 3 to last line.
+# sed -e '3,$!d' temp.txt # delete everything except above
+# sed -e 's/microsoft/MICROSOFT/g' temp.txt # Replace microsoft with MICROSOFT
+# sed -e '1s/linux/LINUX/g' temp.txt # Replace "linux" from 1st line
+# sed -e '2,$s/in place/in lieu/g' temp.txt # Replace from 2nd to last line
+# sed -E -e '2,6s/^L[[:digit:]]+/mx/g' temp.txt # Extended Replace L{2..6} with mx
+# sed -E -e '2,6s/^L[[:digit:]]//g' temp.txt # Same as above but replace with NULL
+# sed -E -e '2,/place/s/^L[[:digit:]]/mx/g' temp.txt # From 2nd line to whichever line has the first "place"
+# sed -E -e '2~3!s/^L[[:digit:]]/mx/g' # Everything except (every 3rd line from 2nd line)
+# sed -E -e '/text/,/video/s/^L[[:digit:]]+/mx/g' temp.txt # From the line having "text" to the line having "video"
+# sed -e '4i yo' -e '8a yen' temp.txt #insert yo at 4th and yen at the 9th line
+# sed -e '/microsoft/i yo' -e '/gimp/a yen' temp.txt # after "microsoft" and before "gimp" line
+# sed -e '/microsoft/c yo' temp.txt # Replace "microsoft" line with yo
+##############################################
+# x=$1
+# for (( i=2; i<$x; i++ ));
+# do
+# 	if (( $x % $i == 0 )); then
+# 		echo False
+# 		exit 1
+# 	fi
+# done
+# echo True
+###########################################
+# numarr=(1 2 5 9)
+# sum=0
+# for i in "${numarr[@]}";
+# do
+# 	(( sum += "$i" ))
+# done
+# echo $sum
+######################################
+# read -a num
+# case "$num" in
+# 	1 | 8) echo "SUNDAY";;
+# 	2) echo MONDAY;;
+# 	3) echo TUESDAY;;
+# 	4) echo WEDNESDAY;;
+# 	5) echo THURSDAY;;
+# 	6) echo FRIDAY;;
+# 	*) echo SATURDAY;;
+# esac
+#####################################
+
+
+
 
 
 
