@@ -248,8 +248,17 @@
 # 	*) echo SATURDAY;;
 # esac
 #####################################
-
-
+# AWK
+#!/usr/bin/gawk -f
+BEGIN{
+    print "The BEGIN Line";
+}
+{
+    print "the default line";
+}
+END{
+    print "The END Line"
+}
 
 
 
