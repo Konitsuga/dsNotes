@@ -248,19 +248,46 @@
 # 	*) echo SATURDAY;;
 # esac
 #####################################
-# AWK
-#!/usr/bin/gawk -f
-BEGIN{
-    print "The BEGIN Line";
-}
-{
-    print "the default line";
-}
-END{
-    print "The END Line"
-}
-
-
+# # AWK
+# #!/usr/bin/gawk -f
+# BEGIN{
+#     print "The BEGIN Line";
+# }
+# {
+#     print "the default line";
+# }
+# END{
+#     print "The END Line";
+# }
+####################################
+# #!/usr/bin/awk -f
+# BEGIN{
+#     print "The BEGIN Line";
+# }
+# {
+#     print $0 ": serial no. of the current line/record=" FNR "; no. of fields/words in the line="NF";"
+# }
+# END{
+#     print "The END Line"
+# }
+######################################
+# #!/usr/bin/awk -f
+# BEGIN{
+#     print "The BEGIN Line";
+# }
+# /[[:alpha:]]/{
+#         print "---alpha--"$0
+# }
+# /[[:alnum:]]/{
+#         print "==alnum=="$0
+# }
+# /[[:digit:]]/{
+#         print "==digit=="$0
+# }
+# END{
+#     print "The END Line"
+# }
+########################################
 
 
 
