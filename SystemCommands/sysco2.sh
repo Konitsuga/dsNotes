@@ -275,14 +275,11 @@
 # BEGIN{
 #     print "The BEGIN Line";
 # }
-# /[[:alpha:]]/{
+# /[[:alpha:]]/{  #     if the record contains alpha. also, [[:alnum:]]
 #         print "---alpha--"$0
 # }
-# /[[:alnum:]]/{
-#         print "==alnum=="$0
-# }
-# /[[:digit:]]/{
-#         print "==digit=="$0
+# $1 ~ /[[:digit:]]/{     # only if the first field is alpha
+#         print "---digit--"$0
 # }
 # END{
 #     print "The END Line"
