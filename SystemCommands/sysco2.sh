@@ -285,7 +285,37 @@
 #     print "The END Line"
 # }
 ########################################
+# # We can do all this directly from the terminal like this:
+# cat filea.txt | awk -F":" '{print "ahoy" $0}'
+#########################################
+# #!/usr/bin/awk -f
+# BEGIN {
+#         print "Fee Payment Report"
+# }
+# {
+#         if ($1 ~ /[[:alpha:]]{2}[[:digit:]]{2}[[:alpha:]][[:digit:]]{3}/) {
+#                 roll=$1
+#                 paid=$2
+#                 studf[roll]=paid
 
+#         }
+# }
+# END {
+#         sum=0
+#         count=0
+#         cutoff=21500
+#         for (i in studf) {
+#                 sum+=studf[i]
+#                 count++
+#                 if (studf[i] < cutoff) {
+#                         print i " paid only " studf[i]
+#                 }
+#         }
+#         avg=sum/count
+#         print "total = "sum
+#         print "avg = " avg
+# }
+################################
 
 
 
